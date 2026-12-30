@@ -25,7 +25,7 @@ from .calendars import OwnerCalendar, bookings_feed
 from .config import Config
 from .tools import Toolbox
 
-log = logging.getLogger("haircut_agent")
+log = logging.getLogger("buzzbro")
 
 IDLE_SECONDS = 120  # hang up if nobody speaks for this long
 APOLOGY = "Sorry, I'm having trouble right now. Please try again in a moment."
@@ -53,12 +53,15 @@ class Settings:
             twilio_auth_token=os.environ["TWILIO_AUTH_TOKEN"],
             calendar_ics_url=os.environ.get("CALENDAR_ICS_URL") or None,
             calendar_token=os.environ.get("CALENDAR_TOKEN") or None,
-            model=os.environ.get("HAIRCUT_AGENT_MODEL") or DEFAULT_MODEL,
+            model=os.environ.get("BUZZBRO_MODEL") or DEFAULT_MODEL,
         )
 
 
 def greeting(config: Config) -> str:
-    return f"Thanks for calling {config.shop_name}. I'm the AI booking assistant. How can I help?"
+    return (
+        f"Thanks for calling {config.shop_name}. "
+        "I'm BuzzBro, the AI booking assistant. How can I help?"
+    )
 
 
 def create_app(config: Config, bookings: Bookings, client: Any, settings: Settings) -> FastAPI:

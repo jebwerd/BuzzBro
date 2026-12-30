@@ -3,11 +3,11 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from haircut_agent.bookings import Bookings
-from haircut_agent.calendars import OwnerCalendar
-from haircut_agent.cli import EXAMPLE
-from haircut_agent.config import load_config
-from haircut_agent.tools import Toolbox
+from buzzbro.bookings import Bookings
+from buzzbro.calendars import OwnerCalendar
+from buzzbro.cli import EXAMPLE
+from buzzbro.config import load_config
+from buzzbro.tools import Toolbox
 
 CHICAGO = ZoneInfo("America/Chicago")
 CALLER = "+15555550100"

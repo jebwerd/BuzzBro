@@ -1,7 +1,7 @@
 import asyncio
 
-from haircut_agent.agent import DIDNT_CATCH, MAX_STEPS, Agent
-from haircut_agent.scripted import ScriptedClient, say, use
+from buzzbro.agent import DIDNT_CATCH, MAX_STEPS, Agent
+from buzzbro.scripted import ScriptedClient, say, use
 
 BOOK = {"service": "haircut", "start": "2027-01-21T14:00", "name": "Jo"}
 

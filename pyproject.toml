@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "haircut-agent"
+name = "buzzbro"
 version = "0.1.0"
 description = "An AI phone agent that answers calls and books haircuts."
 readme = "README.md"
@@ -26,13 +26,13 @@ dependencies = [
 dev = ["pytest>=9", "ruff>=0.17"]
 
 [project.scripts]
-haircut-agent = "haircut_agent.cli:main"
+buzzbro = "buzzbro.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-haircut_agent = ["data/*"]
+buzzbro = ["data/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -5,9 +5,9 @@ import icalendar
 import pytest
 from conftest import CHICAGO, NOW, at
 
-from haircut_agent.bookings import Booking
-from haircut_agent.calendars import CalendarUnavailable, OwnerCalendar, bookings_feed
-from haircut_agent.tools import ToolError
+from buzzbro.bookings import Booking
+from buzzbro.calendars import CalendarUnavailable, OwnerCalendar, bookings_feed
+from buzzbro.tools import ToolError
 
 ICS = b"""BEGIN:VCALENDAR
 VERSION:2.0

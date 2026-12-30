@@ -3,7 +3,7 @@ from datetime import date, datetime, timedelta
 import pytest
 from conftest import CHICAGO, NOW, at
 
-from haircut_agent import scheduling
+from buzzbro import scheduling
 
 
 @pytest.mark.parametrize(

@@ -22,12 +22,12 @@ from .scripted import ScriptedClient, say, use
 from .server import Settings, create_app, greeting
 from .tools import Toolbox
 
-EXAMPLE = files("haircut_agent") / "data" / "config.example.yaml"
+EXAMPLE = files("buzzbro") / "data" / "config.example.yaml"
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        prog="haircut-agent", description="An AI phone agent that books haircuts."
+        prog="buzzbro", description="An AI phone agent that books haircuts."
     )
     parser.add_argument("--config", type=Path, default=Path("config.yaml"))
     commands = parser.add_subparsers(dest="command", required=True)
@@ -50,7 +50,7 @@ def main() -> int:
         return 0
 
     if not args.config.exists():
-        return _fail(f"{args.config} not found. Run `haircut-agent init` first.")
+        return _fail(f"{args.config} not found. Run `buzzbro init` first.")
     try:
         config = load_config(args.config)
     except (AttributeError, KeyError, TypeError, ValueError, OSError, yaml.YAMLError) as error:
@@ -83,10 +83,10 @@ def _try(config: Config, bookings: Bookings) -> int:
     import anthropic
 
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        return _fail("set ANTHROPIC_API_KEY first, or run `haircut-agent demo`")
+        return _fail("set ANTHROPIC_API_KEY first, or run `buzzbro demo`")
     calendar = OwnerCalendar(os.environ.get("CALENDAR_ICS_URL"), config.tz)
     toolbox = Toolbox(config, bookings, calendar, caller="+15555550100")
-    model = os.environ.get("HAIRCUT_AGENT_MODEL") or DEFAULT_MODEL
+    model = os.environ.get("BUZZBRO_MODEL") or DEFAULT_MODEL
 
     async def chat() -> None:
         agent = Agent(
@@ -94,10 +94,10 @@ def _try(config: Config, bookings: Bookings) -> int:
         )
         print(
             f"You're the caller. Bookings are saved for real. Ctrl+D hangs up.\n"
-            f"\nAgent:  {greeting(config)}"
+            f"\nBuzzBro: {greeting(config)}"
         )
-        while said := input("Caller: ").strip():
-            print("Agent:  ", end="", flush=True)
+        while said := input("Caller:  ").strip():
+            print("BuzzBro: ", end="", flush=True)
             try:
                 await agent.respond(said, _print_token, asyncio.Event())
             except anthropic.APIError as error:
@@ -167,13 +167,13 @@ async def _demo() -> None:
             "Offline demo. Claude's lines are scripted; the availability checks and booking "
             "are real.\n"
         )
-        print(f"Agent:  {greeting(config)}")
+        print(f"BuzzBro: {greeting(config)}")
         for said in (
             "Hey, can I get a skin fade Thursday around three?",
             "Four works.",
             "Jordan, and yes.",
         ):
-            print(f"Caller: {said}\nAgent:  ", end="")
+            print(f"Caller:  {said}\nBuzzBro: ", end="")
             await agent.respond(said, _print_token, asyncio.Event())
             print()
         print("\nOn the calendar:")

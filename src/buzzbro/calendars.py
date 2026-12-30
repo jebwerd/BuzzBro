@@ -64,12 +64,12 @@ class OwnerCalendar:
 def bookings_feed(bookings: list[Booking], shop_name: str, now: datetime) -> bytes:
     """An .ics feed the owner can subscribe to from their phone's calendar."""
     calendar = icalendar.Calendar()
-    calendar.add("prodid", "-//haircut-agent//EN")
+    calendar.add("prodid", "-//buzzbro//EN")
     calendar.add("version", "2.0")
     calendar.add("x-wr-calname", f"{shop_name} bookings")
     for booking in bookings:
         event = icalendar.Event()
-        event.add("uid", f"booking-{booking.id}@haircut-agent")
+        event.add("uid", f"booking-{booking.id}@buzzbro")
         event.add("dtstamp", now)
         event.add("dtstart", booking.start)
         event.add("dtend", booking.end)

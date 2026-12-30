@@ -1,4 +1,4 @@
-# Run `haircut-agent init` to copy this to config.yaml, then edit it.
+# Run `buzzbro init` to copy this to config.yaml, then edit it.
 shop_name: Example Cuts
 timezone: America/Chicago
 

@@ -7,9 +7,9 @@ from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 from twilio.request_validator import RequestValidator
 
-from haircut_agent import server
-from haircut_agent.scripted import ScriptedClient, say, use
-from haircut_agent.server import Settings, create_app
+from buzzbro import server
+from buzzbro.scripted import ScriptedClient, say, use
+from buzzbro.server import Settings, create_app
 
 SETTINGS = Settings("https://shop.example", "test-token", calendar_token="feed-token")
 sign = RequestValidator("test-token").compute_signature
@@ -49,7 +49,7 @@ def test_voice_webhook_connects_the_call(connect):
     response = connect().post("/voice", data=form, headers=signature)
     assert response.status_code == 200
     assert 'url="wss://shop.example/call"' in response.text
-    assert "AI booking assistant" in response.text
+    assert "BuzzBro, the AI booking assistant" in response.text
 
 
 def test_requests_not_signed_by_twilio_are_refused(connect):

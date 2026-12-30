@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from conftest import CALLER, NOW, at
 
-from haircut_agent.tools import TOOL_DEFINITIONS, ToolError
+from buzzbro.tools import TOOL_DEFINITIONS, ToolError
 
 BOOK = {"service": "skin fade", "start": "2027-01-21T14:00", "name": "Jordan"}
 
