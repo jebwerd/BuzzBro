@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "haircut-agent"
+version = "0.1.0"
+description = "An AI phone agent that answers calls and books haircuts."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.25",
+    "fastapi>=0.170",
+    "httpx>=0.29",
+    "icalendar>=7",
+    "python-multipart>=0.0.37",
+    "pyyaml>=6",
+    "recurring-ical-events>=3.10",
+    "twilio>=9.14",
+    "tzdata",
+    "uvicorn>=0.58",
+    "websockets>=17",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "ruff>=0.17"]
+
+[project.scripts]
+haircut-agent = "haircut_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+haircut_agent = ["data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,14 @@
+# Private: client details, settings and keys. Never commit these.
+config.yaml
+bookings.db*
+*.local.ics
+.env
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
